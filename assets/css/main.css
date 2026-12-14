@@ -464,3 +464,26 @@ p a:hover { border-color: var(--text); }
 @media (max-width: 820px) {
   .timeline--other .tlCard { padding: 20px; min-height: 180px; }
 }
+
+/* Smaller profile photo on About Me */
+@media (min-width: 821px) {
+  .intro { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 820px) {
+  .introPhoto img { max-width: 240px; }
+}
+.introPhoto img { aspect-ratio: 1 / 1; }
+
+/* Photo on the right, square, centred beside the text */
+@media (min-width: 821px) {
+  .intro { grid-template-columns: minmax(0, 1fr) 300px; }
+  .introPhoto { order: 2; }
+  /* Strongest tint now sits behind the photo, not the text */
+  .intro::before {
+    background: linear-gradient(240deg, rgba(var(--tint), .45) 0%, rgba(var(--tint), .12) 50%, rgba(var(--tint), .03) 100%);
+  }
+}
+
+/* Intro text: paragraphs a little wider, opening line full width */
+.introText p { max-width: 75ch; }
+.introText .introLead { max-width: none; }
