@@ -261,3 +261,35 @@ p a:hover { border-color: var(--text); }
 .experienceCard--minor .experienceTitle { font-size: 15px; color: var(--soft); margin-bottom: 8px; }
 .experienceCard--minor p { font-size: 14px; margin-bottom: 8px; }
 @media (max-width: 760px) { .experienceMinor { grid-template-columns: 1fr; gap: 28px; } }
+
+/* ---------- Project breakdowns (Read more) ---------- */
+.breakdown { margin: 4px 0 16px; }
+.breakdown summary {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 500; color: var(--text);
+  border-bottom: 1px solid rgba(255, 255, 255, .3); padding-bottom: 1px;
+  transition: border-color .2s;
+}
+.breakdown summary::-webkit-details-marker { display: none; }
+.breakdown summary::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .25s ease, margin .25s ease;
+}
+.breakdown.expanded summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.breakdown summary:hover { border-color: var(--text); }
+.breakdown .breakdownLess, .breakdown.expanded .breakdownMore { display: none; }
+.breakdown.expanded .breakdownLess { display: inline; }
+.breakdownContent { padding-top: 14px; }
+.breakdownContent p { font-size: 15px; margin-bottom: 12px; color: var(--soft); }
+
+/* Keep the image at the top while a card is expanded */
+.timeline:not(.timeline--other) .tlCard:has(.breakdown.expanded) { align-items: start; }
+
+/* Pin the year and dot to the top of a card while its breakdown is open */
+.tlYear, .tlItem::before { transition: top .35s cubic-bezier(.2, .7, .2, 1), transform .35s cubic-bezier(.2, .7, .2, 1), background .3s, border-color .3s; }
+.timeline:not(.timeline--other) .tlItem:has(.breakdown.expanded) .tlYear { top: 24px; transform: none; }
+.timeline:not(.timeline--other) .tlItem:has(.breakdown.expanded)::before { top: 34px; }
+@media (max-width: 820px) {
+  .timeline:not(.timeline--other) .tlItem:has(.breakdown.expanded)::before { top: 11px; }
+}

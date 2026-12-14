@@ -38,6 +38,37 @@ function linkCompanies(text) {
     return span;
 }
 
+// Slides a <details> element open and closed instead of snapping.
+function animateDetails(details, summary, content) {
+    const duration = 350;
+    const easing = "cubic-bezier(.2, .7, .2, 1)";
+    let running = null;
+
+    summary.addEventListener("click", e => {
+        e.preventDefault();
+        if (running) running.cancel();
+
+        const opening = !details.classList.contains("expanded");
+        details.classList.toggle("expanded", opening);
+        if (opening) details.open = true;   // open first so the content can be measured
+
+        const full = content.scrollHeight;
+        const from = opening ? 0 : content.offsetHeight;
+        const to = opening ? full : 0;
+
+        content.style.overflow = "hidden";
+        running = content.animate(
+            [{ height: `${from}px`, opacity: opening ? 0 : 1 }, { height: `${to}px`, opacity: opening ? 1 : 0 }],
+            { duration, easing }
+        );
+        running.onfinish = () => {
+            if (!opening) details.open = false;
+            content.style.overflow = "";
+            running = null;
+        };
+    });
+}
+
 fetch(publishedGamesUrl).then(r => r.text()).then(data => {
     const xml = new DOMParser().parseFromString(data, "application/xml");
 
@@ -84,6 +115,23 @@ fetch(publishedGamesUrl).then(r => r.text()).then(data => {
 
         const description = field(game, "description");
         if (description) body.appendChild(el("p", "projectDesc", description));
+
+        // Detailed breakdown, collapsed behind "Read more". Blank lines in the
+        // XML separate paragraphs.
+        const breakdown = field(game, "breakdown");
+        if (breakdown) {
+            const details = el("details", "breakdown");
+            const summary = el("summary");
+            summary.appendChild(el("span", "breakdownMore", "Read more"));
+            summary.appendChild(el("span", "breakdownLess", "Show less"));
+            details.appendChild(summary);
+            const content = el("div", "breakdownContent");
+            breakdown.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+                .forEach(p => content.appendChild(el("p", null, p)));
+            details.appendChild(content);
+            body.appendChild(details);
+            animateDetails(details, summary, content);
+        }
 
         const meta = el("p", "tlMeta");
         ["developer", "publisher"].forEach(tag => {
