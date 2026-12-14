@@ -1,62 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tom Shinton - Portfolio Home</title>
-    <script src="//code.jquery.com/jquery-1.10.2.js"></script>
-    <script>
-        $(function () {
-            $("#header").load("/header.html");
-            $("#footer").load("/footer.html");
-        });
-    </script>
     <link rel="stylesheet" href="/assets/css/main.css">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+    <script src="/assets/scripts/layout.js"></script>
 </head>
-
-<body>
+<body data-page="home">
     <div id="header"></div>
-    <div class=main id="main">
-        <div class=contentBox>
-            <div style="margin-left: auto; margin-right: auto; text-align: center; font-size: 30px; padding-bottom: 20px;"><h>Hi, my name's Tom, and im a Birmingham based Games Developer</h></div>
-            <div style="display: flex; flex-direction: row">
-                <!-- Description -->
-                <div style="order: 1; vertical-align:middle;">
-                    <br></br>
-                        <p style="text-align: left">I've been happily working in the UK Games and Arch Visualisation industry since 2015 as both a Software Engineer and 3D Artist.</p>
-                        <br></br>
-                        <p style="text-align: left">I've extensive experience shipping optimised, networked games on <strong>Xbox</strong>, and <strong>PC</strong> in both the AAA and Indie spaces - more information can be found on my <a href="/assets/content/PublishedGames.html">Published Games</a> page.</p>
-                        <br></br>
-                        <p style="text-align: left">Feel free to get in touch either through <a href="https://twitter.com/tomshinton">Twitter</a> or <a href="https://www.linkedin.com/in/tomshinton/">LinkedIn</a>, im always very happy to talk shop!</p>
-                        </div>
-                 <!-- Picture -->
-                <div style="order: 2; margin-left: auto;">
-                    <img class=profilePic src="/assets/images/profilePic.jpg" alt="profilePic"> 
-                </div>   
+    <main class="main">
+        <div class="about">
+            <div>
+                <h1 class="heroName">Tom Shinton</h1>
+                <p class="heroTag">Birmingham based Games Developer</p>
+                <p>I've been happily working in the UK Games and Arch Visualisation industry since 2015 as both a Software Engineer and 3D Artist.</p>
+                <p>I've extensive experience shipping optimised, networked games on <strong>Xbox</strong> and <strong>PC</strong> in both the AAA and Indie spaces.</p>
+                <p>Feel free to get in touch through <a href="https://www.linkedin.com/in/tomshinton/">LinkedIn</a>, I'm always very happy to talk shop!</p>
+                <a class="button" href="/assets/content/PublishedGames.html">Professional Projects</a>
+            </div>
+            <div class="profilePic">
+                <img src="/assets/images/profilePic.jpg" alt="Tom Shinton">
             </div>
         </div>
-
-        <div id=map>
-            <script>
-                function initMap() 
-                {
-                    let location = { lat: 52.398550, lng: -2.001550 };
-                    let map = new google.maps.Map(document.getElementById("map"),
-                    {
-                        zoom: 8,
-                        center: location
-                    });
-
-                    let marker = new google.maps.Marker({
-                        position: location,
-                        map: map
-                    });
-                }
-            </script>
-            <script async
-            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALPRtPMykCZvQ-q8hzKrNluxJ-coLxUNM&callback=initMap">
-        </script>
-    </div>
-</div>
-
+    </main>
     <div id="footer"></div>
 </body>
 </html>

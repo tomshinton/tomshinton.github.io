@@ -1,26 +1,86 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <root>
   <game>
-    <name>Sea Of Thieves</name>
-    <developer>Rare</developer>
+    <name>Unannounced Title</name>
+    <released>TBA</released>
+    <role>TBD</role>
+    <description></description>
+    <developer>Flix Interactive</developer>
+    <publisher></publisher>
+    <platforms></platforms>
+    <steamUrl></steamUrl>
+    <bannerUrl></bannerUrl>
+  </game>
+
+  <game>
+    <name>The Witcher 4</name>
+    <released>TBA</released>
+    <role>Gameplay Engineer</role>
+    <description>Part of the Community team, building the systems that drive how NPCs speak to one another.</description>
+    <developer>CD PROJEKT RED, with Flix Interactive</developer>
+    <publisher>CD PROJEKT</publisher>
+    <platforms></platforms>
+    <steamUrl></steamUrl>
+    <bannerUrl>/assets/images/banners/Witcher4Banner.png</bannerUrl>
+  </game>
+
+  <game>
+    <name>Wardogs</name>
+    <released>2026</released>
     <role>Lead Engineer</role>
+    <description>Led the destruction team.</description>
+    <developer>BULKHEAD, with Flix Interactive</developer>
+    <publisher>Team17</publisher>
+    <platforms>PC</platforms>
+    <steamUrl>https://store.steampowered.com/app/1867240/</steamUrl>
+    <bannerUrl>/assets/images/banners/WardogsBanner.jpg</bannerUrl>
+  </game>
+
+  <game>
+    <name>Manor Lords</name>
+    <released>2024</released>
+    <role>Lead Engineer</role>
+    <description>Worked primarily on UI and performance, and as a generalist building out features.</description>
+    <developer>Slavic Magic, with Flix Interactive</developer>
+    <publisher>Hooded Horse</publisher>
+    <platforms>PC</platforms>
+    <steamUrl>https://store.steampowered.com/app/1363080/</steamUrl>
+    <bannerUrl>/assets/images/banners/ManorLordsBanner.jpg</bannerUrl>
+  </game>
+
+  <game>
+    <name>Sea Of Thieves</name>
+    <released>2018</released>
+    <role>Lead Engineer</role>
+    <description>Led a team of 13 building gameplay features, primarily on Captaincy.</description>
+    <developer>Rare, with Flix Interactive</developer>
+    <publisher>Xbox Game Studios</publisher>
     <platforms>Xbox, PC</platforms>
+    <steamUrl>https://store.steampowered.com/app/1172620/</steamUrl>
     <bannerUrl>/assets/images/banners/SoTBanner.jpg</bannerUrl>
   </game>
 
   <game>
     <name>Eden Star</name>
-    <developer>Flix Interactive</developer>
+    <released>2015</released>
     <role>Senior Engineer</role>
+    <description></description>
+    <developer>Flix Interactive</developer>
+    <publisher>Flix Interactive</publisher>
     <platforms>PC</platforms>
+    <steamUrl></steamUrl>
     <bannerUrl>/assets/images/banners/ESBanner.jpg</bannerUrl>
   </game>
 
   <game>
     <name>Crackdown 3</name>
-    <developer>Sumo Digital</developer>
+    <released>2019</released>
     <role>Engineering Support</role>
+    <description></description>
+    <developer>Sumo Digital</developer>
+    <publisher>Microsoft Studios</publisher>
     <platforms>Xbox, PC</platforms>
+    <steamUrl></steamUrl>
     <bannerUrl>/assets/images/banners/CD3Banner.jpg</bannerUrl>
   </game>
-</root> 
+</root>

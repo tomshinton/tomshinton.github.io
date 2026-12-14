@@ -1,87 +1,70 @@
-let publishedGamesUrl = "/assets/data/xml/publishedGames.xml";
+const publishedGamesUrl = "/assets/data/xml/publishedGames.xml";
 
-function BuildHomePage() 
-{
-    fetch(publishedGamesUrl).then(response => response.text()).then(data =>
-    {
-        let Parser = new DOMParser();
-        let xml = Parser.parseFromString(data, "application/xml");
+function field(game, tag) {
+    const node = game.getElementsByTagName(tag)[0];
+    return node ? node.textContent.trim() : "";
+}
 
-        var mainBody = document.getElementById("main");
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+}
 
-        let games = xml.getElementsByTagName('game');
-        console.log("Found " + games.length + " games in Published Games xml");
+function buildProjectsPage() {
+    fetch(publishedGamesUrl).then(r => r.text()).then(data => {
+        const xml = new DOMParser().parseFromString(data, "application/xml");
+        const list = document.getElementById("projectList");
 
-        if (games.length > 0) 
-        {
-            console.log("Building homepage");
+        for (const game of xml.getElementsByTagName("game")) {
+            const name = field(game, "name");
+            const card = el("article", "project");
 
-            var IsAccented = false;
-            for (let i = 0; i < games.length; ++i) 
-            {
-                //Create new Card
-                let newCard = document.createElement("div");
-                newCard.className = "card";
-
-                if(IsAccented)
-                {
-                    newCard.style.backgroundColor = "white";
-                }
-
-                //Create Image
-                let bannerImage = document.createElement("img");
-                bannerImage.className = "gameBanner"
-                
-                if(IsAccented)
-                {
-                    bannerImage.className = "gameBanner_Accented"
-                }
-                else
-                {
-                    bannerImage.className = "gameBanner"
-                }
-
-                bannerImage.src = games[i].getElementsByTagName('bannerUrl')[0].innerHTML;
-                newCard.appendChild(bannerImage);
-
-                //Create inner text and fading section
-                let bannerMiddle = document.createElement("div");
-                if(IsAccented)
-                {
-                    bannerMiddle.className = "gameBannerMiddle_Accented";
-                }
-                else
-                {
-                    bannerMiddle.className = "gameBannerMiddle";
-                }
-
-                let bannerTextName = document.createElement("div");
-                bannerTextName.className = "gameBannerText";
-                bannerTextName.textContent = games[i].getElementsByTagName('name')[0].innerHTML;
-                bannerMiddle.appendChild(bannerTextName);
-
-                let bannerTextdeveloper = document.createElement("div");
-                bannerTextdeveloper.className = "gameBannerTextMinor";
-                bannerTextdeveloper.textContent = games[i].getElementsByTagName('developer')[0].innerHTML;
-                bannerMiddle.appendChild(bannerTextdeveloper);
-
-                let bannerTextRole = document.createElement("div");
-                bannerTextRole.className = "gameBannerTextMinor";
-                bannerTextRole.textContent = games[i].getElementsByTagName('role')[0].innerHTML;
-                bannerMiddle.appendChild(bannerTextRole);
-                
-                let bannerTextPlatform = document.createElement("div");
-                bannerTextPlatform.className = "gameBannerTextMinor";
-                bannerTextPlatform.textContent = games[i].getElementsByTagName('platforms')[0].innerHTML;
-                bannerMiddle.appendChild(bannerTextPlatform);
-
-                newCard.appendChild(bannerMiddle);
-                mainBody.appendChild(newCard);
-
-                IsAccented = !IsAccented;
+            const image = el("div", "projectImage");
+            const banner = field(game, "bannerUrl");
+            if (banner) {
+                const img = el("img");
+                img.src = banner;
+                img.alt = name;
+                img.loading = "lazy";
+                image.appendChild(img);
+            } else {
+                image.classList.add("placeholder");
+                image.textContent = "Coming soon";
             }
+            card.appendChild(image);
+
+            const body = el("div", "projectBody");
+            body.appendChild(el("p", "projectYear", field(game, "released")));
+            body.appendChild(el("h2", "projectTitle", name));
+            body.appendChild(el("p", "projectRole", field(game, "role")));
+
+            const description = field(game, "description");
+            if (description) body.appendChild(el("p", "projectDesc", description));
+
+            const meta = el("dl", "projectMeta");
+            [["Developer", "developer"], ["Publisher", "publisher"], ["Platforms", "platforms"]].forEach(([label, tag]) => {
+                const value = field(game, tag);
+                if (!value) return;
+                meta.appendChild(el("dt", null, label));
+                meta.appendChild(el("dd", null, value));
+            });
+            body.appendChild(meta);
+
+            const steam = field(game, "steamUrl");
+            if (steam) {
+                const link = el("a", "projectLink", "View on Steam");
+                link.href = steam;
+                link.target = "_blank";
+                link.rel = "noopener";
+                body.appendChild(link);
+            }
+
+            card.appendChild(body);
+            list.appendChild(card);
         }
     });
 }
 
-BuildHomePage();
+buildProjectsPage();
