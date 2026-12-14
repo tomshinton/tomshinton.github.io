@@ -334,3 +334,133 @@ p a:hover { border-color: var(--text); }
 @media (hover: hover) and (min-width: 821px) {
   .timeline:not(.timeline--other) .tlCard.focused .projectImage { height: 320px; }
 }
+
+/* ---------- Notable cards: image fills the whole card ----------
+   The image sits behind everything, a dark fade from the left keeps the
+   text readable, and the card's own colour tint is blended into the fade. */
+.timeline:not(.timeline--other) .tlCard {
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  min-height: 240px; padding: 36px 40px;
+  transition: min-height .45s cubic-bezier(.2, .7, .2, 1);
+}
+.timeline:not(.timeline--other) .tlCard .projectImage,
+.timeline:not(.timeline--other) .tlCard:hover .projectImage,
+.timeline:not(.timeline--other) .tlCard.focused .projectImage,
+.timeline:not(.timeline--other) .tlCard:has(.breakdown.expanded) .projectImage {
+  position: absolute; inset: 0; z-index: -2;
+  height: auto; aspect-ratio: auto; min-height: 0; border-radius: 0;
+}
+.timeline:not(.timeline--other) .tlCard .projectImage img { transition: opacity .5s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.timeline:not(.timeline--other) .tlCard:hover .projectImage img { transform: scale(1.04); }
+.timeline:not(.timeline--other) .projectImage.placeholder { color: transparent; }
+
+.timeline:not(.timeline--other) .tlCard::before {
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 38%, rgba(13, 14, 16, .35) 72%, rgba(13, 14, 16, .1) 100%);
+}
+.timeline:not(.timeline--other) .tlCard.tinted::before {
+  background:
+    linear-gradient(90deg, rgba(var(--tint), .28) 0%, rgba(var(--tint), .08) 45%, rgba(var(--tint), 0) 70%),
+    linear-gradient(90deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 38%, rgba(13, 14, 16, .35) 72%, rgba(13, 14, 16, .1) 100%);
+}
+.timeline:not(.timeline--other) .tlCard > div:last-child { position: relative; max-width: 560px; }
+
+/* Grow taller on hover (and when focused or open) to show more of the image */
+@media (hover: hover) {
+  .timeline:not(.timeline--other) .tlCard:hover,
+  .timeline:not(.timeline--other) .tlCard.focused,
+  .timeline:not(.timeline--other) .tlCard:has(.breakdown.expanded) { min-height: 360px; }
+}
+
+@media (max-width: 820px) {
+  .timeline:not(.timeline--other) .tlCard { padding: 24px; min-height: 260px; }
+  .timeline:not(.timeline--other) .tlCard::before,
+  .timeline:not(.timeline--other) .tlCard.tinted::before {
+    background: linear-gradient(0deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .8) 55%, rgba(13, 14, 16, .4) 100%);
+  }
+}
+
+/* Text on the right of Notable cards: block pushed right, fade mirrored */
+@media (min-width: 821px) {
+  .timeline:not(.timeline--other) .tlCard { align-items: flex-end; }
+  .timeline:not(.timeline--other) .tlCard::before {
+    background: linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 38%, rgba(13, 14, 16, .35) 72%, rgba(13, 14, 16, .1) 100%);
+  }
+  .timeline:not(.timeline--other) .tlCard.tinted::before {
+    background:
+      linear-gradient(270deg, rgba(var(--tint), .28) 0%, rgba(var(--tint), .08) 45%, rgba(var(--tint), 0) 70%),
+      linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 38%, rgba(13, 14, 16, .35) 72%, rgba(13, 14, 16, .1) 100%);
+  }
+  .timeline:not(.timeline--other) .tlCard > div:last-child { width: 100%; }
+}
+
+/* Lighter fade on the artwork side so the banners stay vibrant */
+@media (min-width: 821px) {
+  .timeline:not(.timeline--other) .tlCard::before {
+    background: linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 36%, rgba(13, 14, 16, .3) 58%, rgba(13, 14, 16, 0) 78%);
+  }
+  .timeline:not(.timeline--other) .tlCard.tinted::before {
+    background:
+      linear-gradient(270deg, rgba(var(--tint), .28) 0%, rgba(var(--tint), .08) 40%, rgba(var(--tint), 0) 58%),
+      linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 36%, rgba(13, 14, 16, .3) 58%, rgba(13, 14, 16, 0) 78%);
+  }
+  .timeline:not(.timeline--other) .tlCard .projectImage img { filter: saturate(1.15); }
+}
+
+/* ---------- Other cards: same full-image style, a little shorter ---------- */
+.timeline--other .tlCard {
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+  min-height: 190px; padding: 28px 36px;
+  transition: min-height .45s cubic-bezier(.2, .7, .2, 1);
+}
+.timeline--other .tlCard .projectImage {
+  position: absolute; inset: 0; z-index: -2;
+  height: auto; aspect-ratio: auto; min-height: 0; border-radius: 0;
+}
+.timeline--other .tlCard .projectImage img { transition: opacity .5s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.timeline--other .tlCard:hover .projectImage img { transform: scale(1.04); }
+.timeline--other .tlCard::before { opacity: 1; }
+.timeline--other .tlCard > div:last-child { position: relative; max-width: 560px; }
+@media (hover: hover) {
+  .timeline--other .tlCard:hover,
+  .timeline--other .tlCard.focused,
+  .timeline--other .tlCard:has(.breakdown.expanded) { min-height: 290px; }
+}
+@media (min-width: 821px) {
+  .timeline--other .tlCard { align-items: flex-end; }
+  .timeline--other .tlCard > div:last-child { width: 100%; }
+  .timeline--other .tlCard::before {
+    background: linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 36%, rgba(13, 14, 16, .3) 58%, rgba(13, 14, 16, 0) 78%);
+  }
+  .timeline--other .tlCard.tinted::before {
+    background:
+      linear-gradient(270deg, rgba(var(--tint), .28) 0%, rgba(var(--tint), .08) 40%, rgba(var(--tint), 0) 58%),
+      linear-gradient(270deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .85) 36%, rgba(13, 14, 16, .3) 58%, rgba(13, 14, 16, 0) 78%);
+  }
+  .timeline--other .tlCard .projectImage img { filter: saturate(1.15); }
+}
+@media (max-width: 820px) {
+  .timeline--other .tlCard { padding: 24px; min-height: 240px; }
+  .timeline--other .tlCard::before,
+  .timeline--other .tlCard.tinted::before {
+    background: linear-gradient(0deg, rgba(13, 14, 16, .95) 0%, rgba(13, 14, 16, .8) 55%, rgba(13, 14, 16, .4) 100%);
+  }
+}
+
+/* ---------- Other cards: thin, with a subtle hover ---------- */
+.timeline--other .tlCard { min-height: 0; padding: 20px 32px; transition: none; }
+.timeline--other .tlCard .projectTitle { font-size: 20px; }
+.timeline--other .tlCard .projectRole { margin: 2px 0 6px; font-size: 14px; }
+.timeline--other .tlCard .tlPlatforms { margin-top: 8px; padding-top: 0; border-top: 0; }
+@media (hover: hover) {
+  /* No growing: just a gentle zoom and a slight lift of the fade */
+  .timeline--other .tlCard:hover,
+  .timeline--other .tlCard.focused,
+  .timeline--other .tlCard:has(.breakdown.expanded) { min-height: 0; }
+  .timeline--other .tlCard:hover .projectImage img { transform: scale(1.02); }
+  .timeline--other .tlCard::before { transition: opacity .6s ease; }
+  .timeline--other .tlCard:hover::before { opacity: .85; }
+}
+@media (max-width: 820px) {
+  .timeline--other .tlCard { padding: 20px; min-height: 180px; }
+}
