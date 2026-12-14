@@ -192,3 +192,13 @@ p a:hover { border-color: var(--text); }
   .logo { font-size: 18px; }
   .navLinks a { font-size: 13px; padding: 8px 12px; }
 }
+
+/* ---------- Studio / publisher links ---------- */
+.companyLink { color: var(--soft); border-bottom: 1px solid rgba(255, 255, 255, .2); transition: color .2s, border-color .2s; }
+.companyLink:hover { color: var(--text); border-color: var(--text); }
+
+/* ---------- Platforms row ---------- */
+.tlPlatforms { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tlPlatformsLabel { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.platformTags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.platformTags li { font-size: 12px; color: var(--soft); background: rgba(255, 255, 255, .07); padding: 3px 9px; border-radius: 3px; }

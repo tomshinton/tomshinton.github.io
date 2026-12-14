@@ -13,6 +13,44 @@ function el(tag, className, text) {
     return node;
 }
 
+// Studio and publisher websites. Any of these names found in a project's
+// developer/publisher text becomes a link. Longer names first, so
+// "CD PROJEKT RED" matches before "CD PROJEKT".
+const companyLinks = [
+    ["CD PROJEKT RED", "https://www.cdprojektred.com/en"],
+    ["CD PROJEKT", "https://www.cdprojekt.com/en/"],
+    ["Flix Interactive", "https://www.flixinteractive.com/"],
+    ["BULKHEAD", "https://bulkhead.com/"],
+    ["Team17", "https://www.team17.com/"],
+    ["Hooded Horse", "https://www.hoodedhorse.com/"],
+    ["Rare", "https://www.rare.co.uk/"],
+    ["Xbox Game Studios", "https://www.xbox.com/en-GB/xbox-game-studios"],
+    ["Microsoft Studios", "https://www.xbox.com/en-GB/xbox-game-studios"],
+    ["Sumo Digital", "https://www.sumo-digital.com/"],
+];
+
+// Builds a span from text, turning known company names into links.
+function linkCompanies(text) {
+    const span = el("span");
+    let rest = text;
+    while (rest) {
+        let best = null;
+        for (const [name, url] of companyLinks) {
+            const at = rest.search(new RegExp(`\\b${name}\\b`));
+            if (at >= 0 && (!best || at < best.at)) best = { at, name, url };
+        }
+        if (!best) { span.append(rest); break; }
+        span.append(rest.slice(0, best.at));
+        const link = el("a", "companyLink", best.name);
+        link.href = best.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        span.appendChild(link);
+        rest = rest.slice(best.at + best.name.length);
+    }
+    return span;
+}
+
 // Picks a representative colour from an image, favouring saturated pixels
 // over greys so dark key art still gives a recognisable tint.
 function imageTint(img) {
@@ -82,11 +120,22 @@ fetch(publishedGamesUrl).then(r => r.text()).then(data => {
         if (description) body.appendChild(el("p", "projectDesc", description));
 
         const meta = el("p", "tlMeta");
-        ["developer", "publisher", "platforms"].forEach(tag => {
+        ["developer", "publisher"].forEach(tag => {
             const value = field(game, tag);
-            if (value) meta.appendChild(el("span", null, value));
+            if (value) meta.appendChild(linkCompanies(value));
         });
         body.appendChild(meta);
+
+        // Shipped platforms get their own row, one tag each
+        const platforms = field(game, "platforms").split(",").map(p => p.trim()).filter(Boolean);
+        if (platforms.length) {
+            const row = el("div", "tlPlatforms");
+            row.appendChild(el("span", "tlPlatformsLabel", "Platforms"));
+            const list = el("ul", "platformTags");
+            platforms.forEach(p => list.appendChild(el("li", null, p)));
+            row.appendChild(list);
+            body.appendChild(row);
+        }
 
         const steam = field(game, "steamUrl");
         if (steam) {
