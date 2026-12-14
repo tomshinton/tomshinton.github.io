@@ -293,3 +293,14 @@ p a:hover { border-color: var(--text); }
 @media (max-width: 820px) {
   .timeline:not(.timeline--other) .tlItem:has(.breakdown.expanded)::before { top: 11px; }
 }
+
+/* ---------- Compact cards that grow on hover ----------
+   Only on devices with a mouse; touch screens keep the full-height card. */
+@media (hover: hover) and (min-width: 821px) {
+  .timeline:not(.timeline--other) .tlCard .projectImage {
+    aspect-ratio: auto; height: 170px;
+    transition: height .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .timeline:not(.timeline--other) .tlCard:hover .projectImage,
+  .timeline:not(.timeline--other) .tlCard:has(.breakdown.expanded) .projectImage { height: 320px; }
+}
