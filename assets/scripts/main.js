@@ -25,9 +25,12 @@ function buildProjectsPage() {
             const banner = field(game, "bannerUrl");
             if (banner) {
                 const img = el("img");
-                img.src = banner;
+                img.onload = () => img.classList.add("loaded");
+                img.decoding = "async";
+                if (list.children.length > 1) img.loading = "lazy";
                 img.alt = name;
-                img.loading = "lazy";
+                img.src = banner;
+                if (img.complete) img.classList.add("loaded");
                 image.appendChild(img);
             } else {
                 image.classList.add("placeholder");

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
   --bg: #0d0e10;
@@ -110,3 +109,9 @@ p a:hover { border-color: var(--text); }
   .projectImage { min-height: 220px; }
   .projectBody { padding: 28px; }
 }
+
+/* ---------- Smooth loading ---------- */
+.main { animation: pageIn .35s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.projectImage img { opacity: 0; transition: opacity .5s ease, transform .8s ease; }
+.projectImage img.loaded { opacity: 1; }

@@ -3,13 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tom Shinton - Portfolio Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/main.css">
-    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-    <script src="/assets/scripts/layout.js"></script>
+    <title>Tom Shinton - Portfolio Home</title>
+    <link rel="prefetch" href="/assets/content/PublishedGames.html">
+    <link rel="prefetch" href="/assets/data/xml/publishedGames.xml">
+    <link rel="prefetch" href="/assets/scripts/main.js">
 </head>
-<body data-page="home">
-    <div id="header"></div>
+<body>
+    <header class="siteHeader">
+        <nav>
+            <a class="logo" href="/index.html">Tom Shinton</a>
+            <ul class="navLinks">
+                <li><a href="/index.html" class="active">About Me</a></li>
+                <li><a href="/assets/content/PublishedGames.html">Professional Projects</a></li>
+            </ul>
+        </nav>
+    </header>
     <main class="main">
         <div class="about">
             <div>
@@ -25,6 +37,15 @@
             </div>
         </div>
     </main>
-    <div id="footer"></div>
+    <footer class="siteFooter">
+        <div class="inner">
+            <p class="footerText">Tom Shinton</p>
+            <div class="socials">
+                <a href="https://github.com/tomshinton/"><img src="/assets/images/socials/Github_Social.svg" alt="GitHub"></a>
+                <a href="https://www.linkedin.com/in/tomshinton/"><img src="/assets/images/socials/LinkedIn_Social.svg" alt="LinkedIn"></a>
+                <a href="mailto:tomshinton@googlemail.com"><img src="/assets/images/socials/Email_Social.svg" alt="Email"></a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

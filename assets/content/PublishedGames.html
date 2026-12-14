@@ -3,19 +3,38 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tom Shinton - Professional Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/main.css">
-    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-    <script src="/assets/scripts/layout.js"></script>
+    <title>Tom Shinton - Professional Projects</title>
+    <link rel="preload" href="/assets/data/xml/publishedGames.xml" as="fetch" crossorigin>
 </head>
-<body data-page="projects">
-    <div id="header"></div>
+<body>
+    <header class="siteHeader">
+        <nav>
+            <a class="logo" href="/index.html">Tom Shinton</a>
+            <ul class="navLinks">
+                <li><a href="/index.html">About Me</a></li>
+                <li><a href="/assets/content/PublishedGames.html" class="active">Professional Projects</a></li>
+            </ul>
+        </nav>
+    </header>
     <main class="main">
         <h1 class="pageTitle">Professional Projects</h1>
         <p class="pageIntro">All titles are under NDA, so please <a href="mailto:tomshinton@googlemail.com">get in touch</a> if you'd like any more information.</p>
         <div class="projectList" id="projectList"><!-- Populated by main.js --></div>
     </main>
-    <div id="footer"></div>
+    <footer class="siteFooter">
+        <div class="inner">
+            <p class="footerText">Tom Shinton</p>
+            <div class="socials">
+                <a href="https://github.com/tomshinton/"><img src="/assets/images/socials/Github_Social.svg" alt="GitHub"></a>
+                <a href="https://www.linkedin.com/in/tomshinton/"><img src="/assets/images/socials/LinkedIn_Social.svg" alt="LinkedIn"></a>
+                <a href="mailto:tomshinton@googlemail.com"><img src="/assets/images/socials/Email_Social.svg" alt="Email"></a>
+            </div>
+        </div>
+    </footer>
     <script src="/assets/scripts/main.js"></script>
 </body>
 </html>
