@@ -58,7 +58,7 @@ p a:hover { border-color: var(--text); }
 /* ---------- Layout ---------- */
 .main { flex: 1; width: var(--contentWidth); margin: 0 auto; padding: 48px 0 80px; }
 .pageTitle { color: var(--text); font-size: clamp(32px, 4vw, 44px); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
-.pageIntro { max-width: 620px; margin-bottom: 56px; }
+.pageIntro { margin-bottom: 56px; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: center; }
@@ -105,7 +105,7 @@ p a:hover { border-color: var(--text); }
 /* ---------- Timeline ---------- */
 .timeline { position: relative; padding-left: 150px; }
 .timeline::before { content: ""; position: absolute; left: 118px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
-.tlItem { position: relative; padding-bottom: 56px; }
+.tlItem { position: relative; padding-bottom: 24px; }
 .tlItem:last-child { padding-bottom: 0; }
 .tlYear {
   position: absolute; left: -150px; top: 2px; width: 100px; text-align: right;
@@ -150,7 +150,7 @@ p a:hover { border-color: var(--text); }
 .timeline--other::before, .timeline--other .tlItem::before { display: none; }
 
 /* Notable projects: larger cards */
-.timeline:not(.timeline--other) .tlItem { padding-bottom: 0; margin-bottom: 80px; }
+.timeline:not(.timeline--other) .tlItem { padding-bottom: 0; margin-bottom: 36px; }
 .timeline:not(.timeline--other) .tlItem:last-child { margin-bottom: 0; }
 .timeline:not(.timeline--other) .tlCard { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .timeline:not(.timeline--other) .projectImage { border-radius: 8px; }
@@ -165,3 +165,18 @@ p a:hover { border-color: var(--text); }
   .timeline:not(.timeline--other) .tlYear { transform: none; }
   .timeline:not(.timeline--other) .projectTitle { font-size: 26px; }
 }
+
+/* ---------- Cards tinted by their image ---------- */
+.tlCard {
+  --tint: 255, 255, 255;
+  position: relative; isolation: isolate;
+  padding: 20px; border-radius: 12px;
+  background: var(--surface);
+}
+.tlCard::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(120deg, rgba(var(--tint), .65) 0%, rgba(var(--tint), .14) 55%, rgba(var(--tint), .04) 100%);
+  opacity: 0; transition: opacity .6s ease;
+}
+.tlCard.tinted::before { opacity: 1; }
+.timeline:not(.timeline--other) .tlCard { padding: 24px; }
