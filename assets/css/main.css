@@ -56,7 +56,7 @@ p a:hover { border-color: var(--text); }
 .navLinks a.active { color: var(--bg); background: var(--text); }
 
 /* ---------- Layout ---------- */
-.main { flex: 1; width: var(--contentWidth); margin: 0 auto; padding: 96px 0 80px; }
+.main { flex: 1; width: var(--contentWidth); margin: 0 auto; padding: 48px 0 80px; }
 .pageTitle { color: var(--text); font-size: clamp(32px, 4vw, 44px); font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
 .pageIntro { max-width: 620px; margin-bottom: 56px; }
 
@@ -74,25 +74,13 @@ p a:hover { border-color: var(--text); }
 .button:hover { opacity: .85; }
 
 /* ---------- Projects ---------- */
-.projectList { display: flex; flex-direction: column; gap: 28px; }
-.project {
-  display: grid; grid-template-columns: 1.15fr 1fr;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  overflow: hidden;
-}
 .projectImage { position: relative; min-height: 300px; background: #1c1e22; overflow: hidden; }
 .projectImage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-.project:hover .projectImage img { transform: scale(1.03); }
 .projectImage.placeholder { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
-.projectBody { padding: 40px 44px; display: flex; flex-direction: column; }
-.projectYear { font-size: 13px; color: var(--muted); letter-spacing: .08em; margin-bottom: 10px; }
 .projectTitle { color: var(--text); font-size: 28px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
 .projectRole { color: var(--soft); font-size: 15px; margin: 6px 0 18px; }
 .projectDesc { font-size: 15px; margin-bottom: 24px; }
-.projectMeta { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; font-size: 13px; }
-.projectMeta dt { color: var(--muted); }
-.projectMeta dd { color: var(--soft); }
-.projectLink { margin-top: 22px; font-size: 13px; font-weight: 500; align-self: flex-start; border-bottom: 1px solid rgba(255,255,255,.3); }
+.projectLink { font-size: 13px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.3); }
 .projectLink:hover { border-color: var(--text); }
 
 /* ---------- Footer ---------- */
@@ -104,10 +92,8 @@ p a:hover { border-color: var(--text); }
 .footerText { font-size: 13px; }
 
 @media (max-width: 820px) {
-  .about, .project { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
   .profilePic img { margin: 0; }
-  .projectImage { min-height: 220px; }
-  .projectBody { padding: 28px; }
 }
 
 /* ---------- Smooth loading ---------- */
@@ -115,3 +101,67 @@ p a:hover { border-color: var(--text); }
 @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .projectImage img { opacity: 0; transition: opacity .5s ease, transform .8s ease; }
 .projectImage img.loaded { opacity: 1; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; padding-left: 150px; }
+.timeline::before { content: ""; position: absolute; left: 118px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.tlItem { position: relative; padding-bottom: 56px; }
+.tlItem:last-child { padding-bottom: 0; }
+.tlYear {
+  position: absolute; left: -150px; top: 2px; width: 100px; text-align: right;
+  color: var(--text); font-size: 20px; font-weight: 500; letter-spacing: -0.01em;
+}
+.tlItem::before {
+  content: ""; position: absolute; left: -36px; top: 11px; width: 9px; height: 9px;
+  background: var(--bg); border: 1px solid var(--muted); border-radius: 50%;
+  transition: background .3s, border-color .3s;
+}
+.tlItem:hover::before { background: var(--text); border-color: var(--text); }
+.tlCard {
+  display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start;
+}
+.tlCard .projectImage { min-height: 0; aspect-ratio: 16 / 9; border-radius: 6px; }
+.tlCard .projectTitle { font-size: 24px; }
+.tlCard .projectRole { margin: 4px 0 12px; }
+.tlCard .projectDesc { margin-bottom: 14px; }
+.tlMeta { font-size: 13px; color: var(--muted); }
+.tlMeta span + span::before { content: "·"; margin: 0 8px; }
+.tlCard .projectLink { display: inline-block; margin-top: 12px; }
+
+@media (max-width: 820px) {
+  .timeline { padding-left: 28px; }
+  .timeline::before { left: 4px; }
+  .tlItem::before { left: -28px; }
+  .tlYear { position: static; width: auto; text-align: left; margin-bottom: 10px; }
+  .tlCard { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ---------- Notable / Other sections ---------- */
+.sectionTitle {
+  color: var(--text); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  padding-bottom: 14px; margin: 0 0 32px; border-bottom: 1px solid var(--line);
+}
+.sectionTitle ~ .sectionTitle { margin-top: 88px; }
+
+.timeline--other .tlCard { grid-template-columns: 180px 1fr; }
+.timeline--other .projectTitle { font-size: 20px; }
+/* Other projects have no dates, so no timeline line or markers */
+.timeline--other { padding-left: 0; }
+.timeline--other::before, .timeline--other .tlItem::before { display: none; }
+
+/* Notable projects: larger cards */
+.timeline:not(.timeline--other) .tlItem { padding-bottom: 0; margin-bottom: 80px; }
+.timeline:not(.timeline--other) .tlItem:last-child { margin-bottom: 0; }
+.timeline:not(.timeline--other) .tlCard { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.timeline:not(.timeline--other) .projectImage { border-radius: 8px; }
+.timeline:not(.timeline--other) .projectTitle { font-size: 32px; }
+.timeline:not(.timeline--other) .projectRole { font-size: 16px; margin: 6px 0 16px; }
+.timeline:not(.timeline--other) .projectDesc { font-size: 16px; margin-bottom: 18px; }
+.timeline:not(.timeline--other) .tlItem::before { top: 50%; }
+.timeline:not(.timeline--other) .tlYear { top: 50%; transform: translateY(-50%); }
+@media (max-width: 820px) {
+  .timeline:not(.timeline--other) .tlCard { grid-template-columns: 1fr; gap: 20px; }
+  .timeline:not(.timeline--other) .tlItem::before { top: 11px; }
+  .timeline:not(.timeline--other) .tlYear { transform: none; }
+  .timeline:not(.timeline--other) .projectTitle { font-size: 26px; }
+}

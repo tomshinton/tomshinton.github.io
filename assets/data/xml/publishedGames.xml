@@ -2,6 +2,7 @@
 <root>
   <game>
     <name>Unannounced Title</name>
+    <category>notable</category>
     <released>TBA</released>
     <role>TBD</role>
     <description></description>
@@ -14,6 +15,7 @@
 
   <game>
     <name>The Witcher 4</name>
+    <category>notable</category>
     <released>TBA</released>
     <role>Gameplay Engineer</role>
     <description>Part of the Community team, building the systems that drive how NPCs speak to one another.</description>
@@ -26,6 +28,7 @@
 
   <game>
     <name>Wardogs</name>
+    <category>notable</category>
     <released>2026</released>
     <role>Lead Engineer</role>
     <description>Led the destruction team.</description>
@@ -38,6 +41,7 @@
 
   <game>
     <name>Manor Lords</name>
+    <category>notable</category>
     <released>2024</released>
     <role>Lead Engineer</role>
     <description>Worked primarily on UI and performance, and as a generalist building out features.</description>
@@ -50,6 +54,7 @@
 
   <game>
     <name>Sea Of Thieves</name>
+    <category>notable</category>
     <released>2018</released>
     <role>Lead Engineer</role>
     <description>Led a team of 13 building gameplay features, primarily on Captaincy.</description>
@@ -62,6 +67,7 @@
 
   <game>
     <name>Eden Star</name>
+    <category>other</category>
     <released>2015</released>
     <role>Senior Engineer</role>
     <description></description>
@@ -74,6 +80,7 @@
 
   <game>
     <name>Crackdown 3</name>
+    <category>other</category>
     <released>2019</released>
     <role>Engineering Support</role>
     <description></description>
