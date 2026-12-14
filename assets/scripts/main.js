@@ -69,6 +69,27 @@ function animateDetails(details, summary, content) {
     });
 }
 
+// When arriving with a project in the URL (e.g. #manor-lords, from the
+// About Me tiles), scroll to that card and highlight it.
+function focusProjectFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = id && document.getElementById(id);
+    if (!item) return;
+
+    const card = item.querySelector(".tlCard");
+    document.querySelectorAll(".tlCard.focused").forEach(c => c.classList.remove("focused"));
+    card.classList.add("focused");
+    item.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    // Stay highlighted until the visitor moves on to the page themselves
+    const release = () => card.classList.remove("focused");
+    card.addEventListener("mouseleave", release, { once: true });
+    window.addEventListener("wheel", release, { once: true, passive: true });
+    window.addEventListener("touchmove", release, { once: true, passive: true });
+}
+
+window.addEventListener("hashchange", focusProjectFromHash);
+
 fetch(publishedGamesUrl).then(r => r.text()).then(data => {
     const xml = new DOMParser().parseFromString(data, "application/xml");
 
@@ -77,6 +98,7 @@ fetch(publishedGamesUrl).then(r => r.text()).then(data => {
         const name = field(game, "name");
         const year = field(game, "released");
         const item = el("div", "tlItem");
+        item.id = projectSlug(name);
 
         // Only label the line when the year changes
         // Other projects are listed without dates
@@ -164,4 +186,6 @@ fetch(publishedGamesUrl).then(r => r.text()).then(data => {
         item.appendChild(card);
         timeline.appendChild(item);
     }
+
+    focusProjectFromHash();
 });

@@ -33,3 +33,9 @@ function imageTint(img) {
     }
     return `${Math.round(r / total)}, ${Math.round(g / total)}, ${Math.round(b / total)}`;
 }
+
+// URL-friendly id for a project, e.g. "Sea Of Thieves" -> "sea-of-thieves".
+// Used to link from the About Me tiles straight to a card on the Projects page.
+function projectSlug(name) {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}

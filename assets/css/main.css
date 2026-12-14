@@ -304,3 +304,33 @@ p a:hover { border-color: var(--text); }
   .timeline:not(.timeline--other) .tlCard:hover .projectImage,
   .timeline:not(.timeline--other) .tlCard:has(.breakdown.expanded) .projectImage { height: 320px; }
 }
+
+/* ---------- Readability pass ---------- */
+/* 1. Paragraphs in the lighter grey; mid-grey stays for labels and meta */
+.introText p, .experienceCard p, .pageIntro, .projectDesc, .breakdownContent p { color: var(--soft); }
+
+/* 2. Secondary cards no smaller than 15px */
+.experienceCard--minor p { font-size: 15px; }
+
+/* 3. Comfortable line lengths (~70 characters) inside the wider column */
+.introText p { max-width: 64ch; }
+.experienceCard p, .breakdownContent p { max-width: 70ch; }
+
+/* 4. Small text on the Projects page one step larger */
+.tlMeta { font-size: 14px; }
+.platformTags li { font-size: 13px; }
+.tlPlatformsLabel { font-size: 12px; }
+
+/* ---------- Card focused from an About Me link ---------- */
+.tlItem { scroll-margin-top: calc(var(--navHeight) + 24px); }
+.tlCard.focused { animation: cardFocus 2.4s ease-out; }
+@keyframes cardFocus {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--tint), 0); }
+  15%  { box-shadow: 0 0 0 3px rgba(var(--tint), .9), 0 0 40px rgba(var(--tint), .35); }
+  100% { box-shadow: 0 0 0 1px rgba(var(--tint), .5), 0 0 0 rgba(var(--tint), 0); }
+}
+.tlCard.focused { box-shadow: 0 0 0 1px rgba(var(--tint), .5); }
+.timeline .tlItem:has(.tlCard.focused)::before { background: var(--text); border-color: var(--text); }
+@media (hover: hover) and (min-width: 821px) {
+  .timeline:not(.timeline--other) .tlCard.focused .projectImage { height: 320px; }
+}

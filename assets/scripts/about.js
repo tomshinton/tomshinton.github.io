@@ -22,7 +22,7 @@ fetch(publishedGamesUrl).then(r => r.text()).then(data => {
         if (field(game, "category") === "other" || !banner) continue;
 
         const tile = el("a", "featuredTile");
-        tile.href = "/assets/content/PublishedGames.html";
+        tile.href = "/assets/content/PublishedGames.html#" + projectSlug(field(game, "name"));
 
         const img = el("img");
         img.alt = field(game, "name");
