@@ -23,19 +23,85 @@
         </nav>
     </header>
     <main class="main">
-        <div class="about">
-            <div>
+        <section class="intro" id="intro">
+            <div class="introPhoto">
+                <img id="introPhoto" src="/assets/images/profilePic.jpg" alt="Tom Shinton">
+            </div>
+            <div class="introText">
+                <p class="introKicker">Lead Engineer · Unreal Engine · Birmingham</p>
                 <h1 class="heroName">Tom Shinton</h1>
-                <p class="heroTag">Birmingham based Games Developer</p>
-                <p>I've been happily working in the UK Games and Arch Visualisation industry since 2015 as both a Software Engineer and 3D Artist.</p>
-                <p>I've extensive experience shipping optimised, networked games on <strong>Xbox</strong> and <strong>PC</strong> in both the AAA and Indie spaces.</p>
-                <p>Feel free to get in touch through <a href="https://www.linkedin.com/in/tomshinton/">LinkedIn</a>, I'm always very happy to talk shop!</p>
-                <a class="button" href="/assets/content/PublishedGames.html">Projects</a>
+                <p class="introLead">Hi, I'm Tom! I lead engineering teams building big, ambitious games in Unreal Engine and C++, and I love helping the people around me do their best work.</p>
+                <p>At Flix Interactive I've been lucky enough to lead teams on <strong>Sea of Thieves</strong>, <strong>Wardogs</strong> and <strong>Manor Lords</strong>, and to work on <strong>The Witcher 4</strong>. Along the way I also wrote Epic Games' <em>Introduction to Unreal Engine for Experienced Programmers</em> series, and presented to studios like CD PROJEKT RED and Ubisoft as they picked up the engine.</p>
+                <p>Whether it's games, Unreal or anything in between, I'm always happy to talk shop, so feel free to get in touch!</p>
+                <div class="introActions">
+                    <a class="button" href="/assets/content/PublishedGames.html">View Projects</a>
+                    <a class="button buttonGhost" href="https://www.linkedin.com/in/tomshinton/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="button buttonGhost" href="mailto:tomshinton@googlemail.com">Email</a>
+                </div>
             </div>
-            <div class="profilePic">
-                <img src="/assets/images/profilePic.jpg" alt="Tom Shinton">
+        </section>
+
+        <section class="featured">
+            <div class="featuredHeader">
+                <h2 class="sectionTitle">Notable Projects</h2>
+                <a class="featuredAll" href="/assets/content/PublishedGames.html">See all</a>
             </div>
-        </div>
+            <div class="featuredGrid" id="featured"></div>
+        </section>
+
+        <section class="experience">
+            <h2 class="sectionTitle">Experience</h2>
+            <div class="experienceGrid">
+                <article class="experienceCard">
+                    <p class="experienceLabel">Leadership</p>
+                    <h3 class="experienceTitle">Leading Engineering Teams</h3>
+                    <p>I led the team delivering the <strong>Captaincy</strong> update for <strong>Sea of Thieves</strong> in 2022, and have since gone on to lead teams specialising in:</p>
+                    <ul class="platformTags courseList">
+                        <li>AI &amp; System Design</li>
+                        <li>UI/UX</li>
+                        <li>Networked Destruction</li>
+                        <li>Localisation</li>
+                    </ul>
+                    <p>Across all of them I've put a heavy emphasis on integrating with production, making sure deadlines are met and expectations are managed.</p>
+                    <p>I'm still very much <strong>at the coal face</strong>: working day to day alongside the engineers on my teams, and writing my own code wherever possible.</p>
+                    <p>I'm also heavily involved in <strong>pitching for new work</strong> for Flix Interactive. I occasionally lead the pitch myself, but more often I'm fielding questions, providing additional context, and developing the <strong>delivery roadmaps</strong> and resourcing plans that contracts are built on.</p>
+                </article>
+                <article class="experienceCard">
+                    <p class="experienceLabel">Epic Games</p>
+                    <h3 class="experienceTitle">Unreal Engine Instructor</h3>
+                    <p>I worked on behalf of Epic Games as an instructor, writing and developing the five-part <strong>Introduction to Unreal Engine for Experienced Programmers</strong> series, aimed at studios and institutions with a <strong>Unity</strong> or otherwise relevant skillset who were looking to adopt Unreal:</p>
+                    <ul class="platformTags courseList">
+                        <li>Introduction</li>
+                        <li>Gameplay</li>
+                        <li>Networking</li>
+                        <li>UI</li>
+                        <li>AI</li>
+                    </ul>
+                    <p>I presented talks to major clients looking to adopt the technology, including:</p>
+                    <ul class="platformTags">
+                        <li>Google</li>
+                        <li>CD PROJEKT RED</li>
+                        <li>Behaviour Interactive</li>
+                        <li>Ubisoft</li>
+                        <li>General Motors</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="experienceMinor">
+                <article class="experienceCard experienceCard--minor">
+                    <p class="experienceLabel">Background</p>
+                    <h3 class="experienceTitle">Education &amp; Early Career</h3>
+                    <p>I graduated from <strong>Staffordshire University</strong> in 2016 with a degree in Game Design, and went straight into working with the <strong>Oculus DK2</strong>, developing early marketing content for British Gas's <strong>Hive</strong>.</p>
+                    <p>From there I moved to <strong>JB Communications</strong> in Hammersmith to build out their visualisation team, starting as a 3D Artist and Technical Artist. While I was there I taught myself <strong>C++</strong> in my spare time, as that's where my passion truly lay.</p>
+                </article>
+                <article class="experienceCard experienceCard--minor">
+                    <p class="experienceLabel">Staffordshire University</p>
+                    <h3 class="experienceTitle">Mentor &amp; Industry Advisor</h3>
+                    <p>I continue to work with Staffordshire University as a <strong>mentor</strong>, taking on a number of dedicated mentees each year. I help them develop their skills and prepare for industry, whether that's finding holes in their technical knowledge, mock interviews, code reviews, or improving their often lacking production skills. I always make myself available.</p>
+                    <p>I've twice been invited to be an official <strong>industry advisor</strong> for the final year <strong>Cross Platform Engine Development</strong> module, acting as a stand-in stakeholder to push students in the right direction. I lend my knowledge of prioritisation, the known pitfalls of certain approaches and my general experience in the trenches to guide and advise them, before visiting on site to see their work and run a retrospective with them all.</p>
+                </article>
+            </div>
+        </section>
     </main>
     <footer class="siteFooter">
         <div class="inner">
@@ -47,5 +113,7 @@
             </div>
         </div>
     </footer>
+    <script src="/assets/scripts/common.js"></script>
+    <script src="/assets/scripts/about.js"></script>
 </body>
 </html>
