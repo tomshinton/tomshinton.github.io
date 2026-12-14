@@ -487,3 +487,12 @@ p a:hover { border-color: var(--text); }
 /* Intro text: paragraphs a little wider, opening line full width */
 .introText p { max-width: 75ch; }
 .introText .introLead { max-width: none; }
+
+/* Notable Projects tiles centred, growing outwards instead of filling from the left */
+.featuredGrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.featuredTile { flex: 0 1 300px; min-width: 240px; }
+@media (max-width: 560px) { .featuredTile { flex-basis: 100%; } }
+
+/* Notable Projects tiles share the full width equally */
+.featuredTile { flex: 1 1 0; min-width: 220px; }
+@media (max-width: 560px) { .featuredTile { flex-basis: 100%; } }
